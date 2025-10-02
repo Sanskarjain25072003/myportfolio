@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 
 function App() {
   return (
-    <div className="bg-gray-900 text-white">
+    <div className="bg-black text-white">
       <Navbar />
       <Hero />
       <About />
@@ -20,7 +20,7 @@ function App() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="py-8 text-center border-t border-gray-700"
+        className="py-8 text-center border-t border-violet-900/50"
       >
         <p className="text-gray-400">&copy; 2025 Sanskar Jain. Built with React & Tailwind.</p>
       </motion.footer>

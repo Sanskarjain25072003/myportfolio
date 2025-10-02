@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .bg-radial-gradient-circle {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+  
+  .at-center {
+    background-position: center;
+  }
+}
