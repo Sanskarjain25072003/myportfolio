@@ -15,21 +15,21 @@ const Technology: React.FC = () => {
         </div>
         
         {/* LaserFlow effect - positioned at the top with more height and moved right */}
-        <div className="absolute -top-16 left-4 right-0 h-[550px] z-50 max-sm:h-[440px]">
+        <div className="absolute -top-16 left-4 right-0 h-[33.6rem] z-50 max-sm:h-[33.75rem]">
           <LaserFlow 
             color="#8B5CF6"
-            horizontalSizing={0.69}
-            verticalSizing={2.5}
-            wispDensity={0.7}
-            wispSpeed={10}
+            horizontalSizing={1.4}
+            verticalSizing={5}
+            wispDensity={1}
+            wispSpeed={15}
             wispIntensity={5}
-            flowSpeed={0.6}
-            flowStrength={0.1}
-            fogIntensity={0.1}
-            fogScale={0.4}
-            fogFallSpeed={0.8}
-            decay={1}
-            falloffStart={1}
+            flowSpeed={0.35}
+            flowStrength={0.25}
+            fogIntensity={0.45}
+            fogScale={0.3}
+            fogFallSpeed={0.6}
+            decay={1.1}
+            falloffStart={1.2}
             className="w-full h-full"
           />
         </div>
