@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
-import pixelforge from "../assets/pixelforge.png";
+import pixelforge from "../assets/Pixelforge.png";
 import baatcheet from "../assets/baatcheet.png";
 import neobanking from "../assets/neobanking.png";
 const projects = [
