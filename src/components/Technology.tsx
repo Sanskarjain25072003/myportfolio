@@ -15,13 +15,13 @@ const Technology: React.FC = () => {
         </div>
         
         {/* LaserFlow effect - positioned at the top with more height and moved right */}
-        <div className="absolute -top-16 left-4 right-0 h-[33.6rem] z-50 max-sm:h-[33.75rem]">
+        <div className="absolute -top-16 left-4 right-0 h-[34rem] z-50 max-sm:h-[33.75rem]">
           <LaserFlow 
             color="#8B5CF6"
-            horizontalSizing={1.4}
-            verticalSizing={5}
+            horizontalSizing={0.9}
+            verticalSizing={4}
             wispDensity={1}
-            wispSpeed={15}
+            wispSpeed={11}
             wispIntensity={5}
             flowSpeed={0.35}
             flowStrength={0.25}
@@ -35,10 +35,10 @@ const Technology: React.FC = () => {
         </div>
         
         {/* Content box - positioned lower to be hit by laser */}
-        <div className="border-2 border-violet-700 rounded-lg bg-black/80 w-full max-w-4xl mx-auto mt-36 relative z-40">
+        <div className="border-2 border-violet-700 rounded-lg bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg w-full max-w-4xl mx-auto mt-36 relative z-40">
           <div className="p-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-gray-900/50 rounded-lg p-6 border border-violet-900/30 flex flex-col items-center text-center">
+              <div className="bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg rounded-lg p-6 border border-violet-500/30 flex flex-col items-center text-center">
                 <h3 className="text-xl font-semibold text-white mb-4">Frontend</h3>
                 <ul className="space-y-2">
                   <li className="text-gray-300">React.js</li>
@@ -46,7 +46,7 @@ const Technology: React.FC = () => {
                   <li className="text-gray-300">TailwindCSS</li>
                 </ul>
               </div>
-              <div className="bg-gray-900/50 rounded-lg p-6 border border-violet-900/30 flex flex-col items-center text-center">
+              <div className="bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg rounded-lg p-6 border border-violet-500/30 flex flex-col items-center text-center">
                 <h3 className="text-xl font-semibold text-white mb-4">Backend</h3>
                 <ul className="space-y-2">
                   <li className="text-gray-300">Node.js</li>
@@ -54,14 +54,14 @@ const Technology: React.FC = () => {
                   <li className="text-gray-300">REST APIs</li>
                 </ul>
               </div>
-              <div className="bg-gray-900/50 rounded-lg p-6 border border-violet-900/30 flex flex-col items-center text-center">
+              <div className="bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg rounded-lg p-6 border border-violet-500/30 flex flex-col items-center text-center">
                 <h3 className="text-xl font-semibold text-white mb-4">Database</h3>
                 <ul className="space-y-2">
                   <li className="text-gray-300">MongoDB</li>
                   <li className="text-gray-300">Firebase</li>
                 </ul>
               </div>
-              <div className="bg-gray-900/50 rounded-lg p-6 border border-violet-900/30 flex flex-col items-center text-center">
+              <div className="bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg rounded-lg p-6 border border-violet-500/30 flex flex-col items-center text-center">
                 <h3 className="text-xl font-semibold text-white mb-4">Tools</h3>
                 <ul className="space-y-2">
                   <li className="text-gray-300">Git & GitHub</li>
@@ -76,6 +76,7 @@ const Technology: React.FC = () => {
       
       {/* Blurry vignette effect at the bottom of section */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
+
     </section>
   );
 };

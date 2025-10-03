@@ -72,7 +72,7 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-gray-900 rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group border border-violet-900/50"
+              className="bg-gradient-to-br from-black/30 via-violet-900/20 to-purple-900/30 backdrop-blur-lg rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group border border-violet-500/30"
               whileHover={{ y: -10 }}
             >
               <img src={project.image} alt={project.title} className="w-full h-48 object-cover" />

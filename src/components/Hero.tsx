@@ -1,10 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Typewriter from 'typewriter-effect';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import HyperspeedWrapper from './HyperspeedWrapper';
 
 const Hero: React.FC = () => {
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const taglines = [
     "MERN Stack Developer crafting scalable web apps 💻",
     "AI & ML enthusiast building smart tech solutions 🤖",
@@ -16,7 +22,9 @@ const Hero: React.FC = () => {
   return (
     <section className="min-h-screen flex items-center justify-center bg-black relative overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <HyperspeedWrapper />
+        {isClient && (
+          <HyperspeedWrapper />
+        )}
       </div>
       <div className="absolute inset-0 bg-gradient-to-br from-black via-violet-900/20 to-black"></div>
       

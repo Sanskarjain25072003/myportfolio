@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,11 +7,16 @@ import Projects from './components/Projects';
 import Connect from './components/Connect';
 import { motion } from 'framer-motion';
 
+// Lazy load heavy components
+const HyperSpeedWrapper = lazy(() => import('./components/HyperspeedWrapper'));
+
 function App() {
   return (
     <div className="bg-black text-white">
       <Navbar />
-      <Hero />
+      <Suspense fallback={<div className="min-h-screen bg-black"></div>}>
+        <Hero />
+      </Suspense>
       <About />
       <Technology />
       <Projects />

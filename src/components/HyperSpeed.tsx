@@ -61,28 +61,28 @@ const defaultOptions: HyperspeedOptions = {
   onSpeedUp: () => {},
   onSlowDown: () => {},
   distortion: 'turbulentDistortion',
-  length: 400,
-  roadWidth: 10,
-  islandWidth: 2,
-  lanesPerRoad: 4,
-  fov: 90,
-  fovSpeedUp: 150,
-  speedUp: 2,
-  carLightsFade: 0.4,
-  totalSideLightSticks: 20,
-  lightPairsPerRoadWay: 40,
-  shoulderLinesWidthPercentage: 0.05,
-  brokenLinesWidthPercentage: 0.1,
-  brokenLinesLengthPercentage: 0.5,
-  lightStickWidth: [0.12, 0.5],
-  lightStickHeight: [1.3, 1.7],
-  movingAwaySpeed: [60, 80],
-  movingCloserSpeed: [-120, -160],
-  carLightsLength: [400 * 0.03, 400 * 0.2],
-  carLightsRadius: [0.05, 0.14],
-  carWidthPercentage: [0.3, 0.5],
-  carShiftX: [-0.8, 0.8],
-  carFloorSeparation: [0, 5],
+  length: 200,
+  roadWidth: 8,
+  islandWidth: 1.5,
+  lanesPerRoad: 3,
+  fov: 70,
+  fovSpeedUp: 120,
+  speedUp: 1.5,
+  carLightsFade: 0.3,
+  totalSideLightSticks: 15,
+  lightPairsPerRoadWay: 25,
+  shoulderLinesWidthPercentage: 0.04,
+  brokenLinesWidthPercentage: 0.08,
+  brokenLinesLengthPercentage: 0.4,
+  lightStickWidth: [0.1, 0.4],
+  lightStickHeight: [1.0, 1.5],
+  movingAwaySpeed: [40, 60],
+  movingCloserSpeed: [-80, -120],
+  carLightsLength: [200 * 0.03, 200 * 0.2],
+  carLightsRadius: [0.04, 0.12],
+  carWidthPercentage: [0.25, 0.4],
+  carShiftX: [-0.6, 0.6],
+  carFloorSeparation: [0, 3],
   colors: {
     roadColor: 0x080808,
     islandColor: 0x0a0a0a,
@@ -934,6 +934,7 @@ class App {
   speedUpTarget: number;
   speedUp: number;
   timeOffset: number;
+  frameId: number = 0;
 
   constructor(container: HTMLElement, options: HyperspeedOptions) {
     this.options = options;
@@ -951,7 +952,7 @@ class App {
         alpha: true
       });
       this.renderer.setSize(container.offsetWidth, container.offsetHeight, false);
-      this.renderer.setPixelRatio(window.devicePixelRatio);
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     } catch (e) {
       console.error('Failed to create WebGL renderer:', e);
       throw new Error('WebGL not supported');
@@ -974,7 +975,7 @@ class App {
     this.scene = new THREE.Scene();
     this.scene.background = null;
 
-    const fog = new THREE.Fog(options.colors.background, options.length * 0.2, options.length * 500);
+    const fog = new THREE.Fog(options.colors.background, options.length * 0.2, options.length * 100);
     this.scene.fog = fog;
 
     this.fogUniforms = {
@@ -1020,6 +1021,18 @@ class App {
     this.onContextMenu = this.onContextMenu.bind(this);
 
     window.addEventListener('resize', this.onWindowResize.bind(this));
+    
+    document.addEventListener('visibilitychange', this.handleVisibilityChange.bind(this));
+  }
+
+  handleVisibilityChange() {
+    if (document.hidden) {
+      if (this.frameId) {
+        cancelAnimationFrame(this.frameId);
+      }
+    } else {
+      this.tick();
+    }
   }
 
   onWindowResize() {
@@ -1202,6 +1215,10 @@ class App {
   dispose() {
     this.disposed = true;
 
+    if (this.frameId) {
+      cancelAnimationFrame(this.frameId);
+    }
+
     if (this.renderer) {
       this.renderer.dispose();
     }
@@ -1213,6 +1230,7 @@ class App {
     }
 
     window.removeEventListener('resize', this.onWindowResize.bind(this));
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange.bind(this));
     if (this.container) {
       this.container.removeEventListener('mousedown', this.onMouseDown);
       this.container.removeEventListener('mouseup', this.onMouseUp);
@@ -1233,6 +1251,17 @@ class App {
 
   tick() {
     if (this.disposed || !this) return;
+    
+    const currentTime = performance.now();
+    if (!this.lastFrameTime) this.lastFrameTime = currentTime;
+    const deltaTime = currentTime - this.lastFrameTime;
+    
+    if (deltaTime < 33) {
+      this.frameId = requestAnimationFrame(this.tick);
+      return;
+    }
+    this.lastFrameTime = currentTime;
+
     if (this.renderer && resizeRendererToDisplaySize(this.renderer, this.setSize)) {
       const canvas = this.renderer.domElement;
       if (this.camera) {
@@ -1243,8 +1272,11 @@ class App {
     const delta = this.clock.getDelta();
     this.render(delta);
     this.update(delta);
-    requestAnimationFrame(this.tick);
+    this.frameId = requestAnimationFrame(this.tick);
   }
+
+  lastFrameTime: number = 0;
+
 }
 
 const Hyperspeed: FC<HyperspeedProps> = ({ effectOptions = {} }) => {
